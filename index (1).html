@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Target Tutoring – Expert PTE Academic Preparation, Mathematics and Science tutoring for Years 5–12 in Perth, Australia."/>
+  <meta name="keywords" content="PTE tutoring, maths tutoring Perth, science tutoring, Year 5-12 tutoring, PTE preparation Australia"/>
+  <title>Target Tutoring | PTE · Maths · Science</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ──────────────────────────────────────────────
+       DESIGN TOKENS
+    ────────────────────────────────────────────── */
+    :root {
+      --orange:      #F26522;
+      --orange-deep: #D44E0A;
+      --orange-soft: #FFF0E8;
+      --orange-mid:  #FDDBC6;
+      --white:       #FFFFFF;
+      --off-white:   #FDF8F5;
+      --slate:       #2D2D2D;
+      --slate-mid:   #555555;
+      --slate-light: #888888;
+      --border:      #EDE8E4;
+      --shadow-sm:   0 2px 8px rgba(242,101,34,.10);
+      --shadow-md:   0 8px 32px rgba(242,101,34,.14);
+      --shadow-lg:   0 20px 60px rgba(242,101,34,.18);
+      --radius:      16px;
+      --radius-sm:   10px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --nav-h:       72px;
+    }
+
+    /* ──────────────────────────────────────────────
+       RESET & BASE
+    ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--slate);
+      background: var(--off-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ──────────────────────────────────────────────
+       PAGES — show/hide
+    ────────────────────────────────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ──────────────────────────────────────────────
+       NAVIGATION
+    ────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 5%;
+      gap: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow-md); }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--orange);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--slate); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      margin-left: auto;
+    }
+    .nav-links a {
+      font-weight: 500; font-size: .95rem;
+      color: var(--slate-mid);
+      position: relative; padding-bottom: 3px;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+      transition: width .25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: .55rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--orange-deep) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; margin-left: auto;
+      background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--slate);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5%;
+      flex-direction: column; gap: 1.2rem;
+      z-index: 999;
+      box-shadow: var(--shadow-md);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-weight: 500; font-size: 1.05rem;
+      color: var(--slate-mid);
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .mobile-nav a:hover { color: var(--orange); }
+
+    /* ──────────────────────────────────────────────
+       UTILITY CLASSES
+    ────────────────────────────────────────────── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 5%; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .section-label {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--orange);
+      background: var(--orange-soft);
+      padding: .3rem .85rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--slate);
+      margin-bottom: .75rem;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--slate-mid);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-subtitle { margin: 0 auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 2rem;
+      font-family: var(--font-body);
+      font-size: 1rem; font-weight: 600;
+      border-radius: 50px;
+      border: none; cursor: pointer;
+      transition: all .2s ease;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(242,101,34,.35);
+    }
+    .btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(242,101,34,.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--orange);
+      border: 2px solid var(--orange);
+    }
+    .btn-outline:hover { background: var(--orange-soft); }
+    .btn-white {
+      background: var(--white);
+      color: var(--orange);
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+    }
+    .btn-white:hover { background: var(--off-white); transform: translateY(-2px); }
+
+    /* Card */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    /* Icon bubble */
+    .icon-bubble {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: var(--orange-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* Grid helpers */
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.75rem; }
+
+    /* ──────────────────────────────────────────────
+       PAGE HERO (shared top padding)
+    ────────────────────────────────────────────── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      padding: calc(var(--nav-h) + 56px) 0 64px;
+      text-align: center;
+      color: var(--white);
+    }
+    .page-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem,5vw,3rem);
+      font-weight: 900;
+      margin-bottom: .75rem;
+    }
+    .page-hero p { font-size: 1.1rem; opacity: .88; }
+
+    /* Breadcrumb */
+    .breadcrumb { font-size: .85rem; opacity: .75; margin-bottom: 1rem; }
+    .breadcrumb span { cursor: pointer; text-decoration: underline; }
+
+    /* ════════════════════════════════════════════
+       HOME PAGE
+    ════════════════════════════════════════════ */
+
+    /* Hero */
+    #home-hero {
+      min-height: 100vh;
+      background: var(--off-white);
+      display: flex; align-items: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute; top: -120px; right: -120px;
+      width: 680px; height: 680px;
+      background: radial-gradient(circle, var(--orange-mid) 0%, transparent 72%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero-bg-shape2 {
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(242,101,34,.07) 0%, transparent 72%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: flex; align-items: center;
+      gap: 4rem;
+    }
+    .hero-text { flex: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-weight: 600; font-size: .88rem;
+      padding: .4rem 1rem; border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: .04em;
+    }
+    .hero-badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 1.8s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: .6; }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--slate);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title .highlight { color: var(--orange); position: relative; }
+    .hero-subtitle-line {
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--orange);
+      letter-spacing: .06em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .hero-desc { font-size: 1.05rem; color: var(--slate-mid); line-height: 1.75; margin-bottom: 2rem; max-width: 500px; }
+    .hero-cta-group { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .hero-stat-item { text-align: center; }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900;
+      color: var(--orange); line-height: 1;
+    }
+    .hero-stat-label { font-size: .82rem; color: var(--slate-light); font-weight: 500; margin-top: .2rem; }
+
+    .hero-image-col { flex: 0 0 420px; position: relative; }
+    .hero-img-card {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--orange-mid) 0%, var(--orange-soft) 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img-placeholder {
+      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+      padding: 2rem;
+    }
+    .tutor-avatar {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      box-shadow: 0 12px 40px rgba(242,101,34,.35);
+    }
+    .hero-img-info {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.2rem 1.8rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-img-info strong { display: block; font-family: var(--font-display); font-size: 1.2rem; color: var(--slate); }
+    .hero-img-info span { font-size: .85rem; color: var(--orange); font-weight: 600; }
+
+    .hero-float-badge {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: .7rem 1.1rem;
+      box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .88rem; font-weight: 600;
+    }
+    .hero-float-badge.badge-1 { bottom: -16px; left: -24px; }
+    .hero-float-badge.badge-2 { top: 24px; right: -28px; }
+    .badge-icon { font-size: 1.3rem; }
+
+    /* Services section */
+    #services-section { background: var(--white); }
+    .service-card { display: flex; flex-direction: column; }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem; font-weight: 700;
+      margin-bottom: .6rem;
+      color: var(--slate);
+    }
+    .service-card p { color: var(--slate-mid); font-size: .95rem; margin-bottom: 1.2rem; flex: 1; }
+    .service-tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .service-tag {
+      font-size: .8rem; font-weight: 600;
+      color: var(--orange);
+      background: var(--orange-soft);
+      padding: .25rem .8rem;
+      border-radius: 50px;
+    }
+
+    /* Why Choose Us */
+    #why-us { background: var(--off-white); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .why-img-col {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      border-radius: var(--radius);
+      padding: 3rem 2.5rem;
+      color: var(--white);
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .why-img-col h2 {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900;
+      line-height: 1.2;
+    }
+    .why-img-stat { display: flex; align-items: baseline; gap: .4rem; }
+    .why-big-num { font-family: var(--font-display); font-size: 3rem; font-weight: 900; line-height: 1; }
+    .why-big-label { font-size: .95rem; opacity: .85; }
+    .why-divider { height: 1px; background: rgba(255,255,255,.25); }
+
+    .why-list { display: flex; flex-direction: column; gap: 1.4rem; }
+    .why-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .why-item-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--orange-soft);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+    }
+    .why-item-text h4 { font-weight: 600; font-size: 1rem; margin-bottom: .2rem; }
+    .why-item-text p { font-size: .9rem; color: var(--slate-mid); }
+
+    /* Testimonials */
+    #testimonials { background: var(--white); }
+    .testimonial-card {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute; top: 1rem; left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem; line-height: 1;
+      color: var(--orange); opacity: .3;
+    }
+    .stars { color: #F59E0B; font-size: 1rem; margin-bottom: .75rem; }
+    .testimonial-text { font-size: .95rem; color: var(--slate-mid); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: .8rem; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 1rem;
+    }
+    .author-info strong { display: block; font-size: .95rem; font-weight: 600; }
+    .author-info span { font-size: .82rem; color: var(--slate-light); }
+
+    /* CTA Banner */
+    #cta-banner {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      padding: 80px 0;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    #cta-banner > * { position: relative; z-index: 1; }
+    #cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900; margin-bottom: .75rem;
+    }
+    #cta-banner p { font-size: 1.1rem; opacity: .9; margin-bottom: 2rem; }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: #25D366;
+      color: var(--white) !important;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,.2);
+      transition: all .2s;
+    }
+    .whatsapp-btn:hover { background: #128C7E; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.28); }
+    .whatsapp-icon { font-size: 1.4rem; }
+
+    /* Contact section */
+    #contact-section { background: var(--off-white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem; }
+    .contact-item-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--orange-soft);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-item-text strong { display: block; font-size: .85rem; color: var(--slate-light); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .2rem; }
+    .contact-item-text a, .contact-item-text span { font-size: .98rem; color: var(--slate); font-weight: 500; }
+    .contact-item-text a:hover { color: var(--orange); }
+
+    /* Form */
+    .contact-form-card { background: var(--white); border-radius: var(--radius); padding: 2.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+    .contact-form-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: .88rem; font-weight: 600; color: var(--slate); }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: .75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: .97rem;
+      color: var(--slate);
+      background: var(--off-white);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(242,101,34,.12);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-success {
+      display: none;
+      background: #ECFDF5; border: 1px solid #6EE7B7;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      color: #065F46; font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    /* ════════════════════════════════════════════
+       ABOUT PAGE
+    ════════════════════════════════════════════ */
+    .about-intro { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; }
+    .about-img-col {
+      background: linear-gradient(160deg, var(--orange-mid) 0%, var(--orange-soft) 100%);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .about-avatar {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 28px rgba(242,101,34,.35);
+    }
+    .about-img-col h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: .3rem; }
+    .about-img-col span { font-size: .9rem; color: var(--orange); font-weight: 600; }
+    .about-quals { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .6rem; }
+    .about-qual-item {
+      background: var(--white); border-radius: 10px;
+      padding: .65rem 1rem;
+      font-size: .85rem; font-weight: 500;
+      color: var(--slate);
+      display: flex; align-items: center; gap: .6rem;
+    }
+
+    .about-text h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 900; margin-bottom: 1rem; }
+    .about-text p { color: var(--slate-mid); margin-bottom: 1.1rem; line-height: 1.75; }
+
+    .philosophy-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .philosophy-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      border-left: 4px solid var(--orange);
+      box-shadow: var(--shadow-sm);
+    }
+    .philosophy-card h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+    .philosophy-card p { font-size: .9rem; color: var(--slate-mid); line-height: 1.6; }
+
+    .experience-strip { background: var(--orange); border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; text-align: center; color: var(--white); margin-top: 4rem; }
+    .exp-stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; line-height: 1; }
+    .exp-stat-label { font-size: .88rem; opacity: .85; margin-top: .3rem; }
+
+    /* ════════════════════════════════════════════
+       SERVICES PAGE
+    ════════════════════════════════════════════ */
+    .services-hero-content { max-width: 640px; margin: 0 auto; }
+
+    .pte-section { background: var(--white); }
+    .pte-modules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .pte-module {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all .25s;
+    }
+    .pte-module:hover { border-color: var(--orange); background: var(--orange-soft); transform: translateY(-3px); }
+    .pte-module h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; display: flex; align-items: center; gap: .7rem; }
+    .pte-module p { font-size: .9rem; color: var(--slate-mid); line-height: 1.65; margin-bottom: 1rem; }
+    .pte-module ul { display: flex; flex-direction: column; gap: .4rem; }
+    .pte-module ul li { font-size: .88rem; color: var(--slate-mid); display: flex; align-items: center; gap: .5rem; }
+    .pte-module ul li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+
+    .school-section { background: var(--off-white); }
+    .year-bands { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .year-band {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      border: 1px solid var(--border);
+      transition: all .25s;
+    }
+    .year-band:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .year-band .year-label {
+      font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--orange); margin-bottom: .5rem;
+    }
+    .year-band h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
+    .year-band ul { display: flex; flex-direction: column; gap: .4rem; }
+    .year-band ul li { font-size: .88rem; color: var(--slate-mid); display: flex; align-items: center; gap: .5rem; }
+    .year-band ul li::before { content: '→'; color: var(--orange); font-weight: 700; }
+
+    .pricing-section { background: var(--white); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .pricing-card {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 2px solid var(--border);
+      text-align: center;
+      position: relative;
+      transition: all .25s;
+    }
+    .pricing-card.featured {
+      background: linear-gradient(160deg, var(--orange) 0%, var(--orange-deep) 100%);
+      border-color: var(--orange);
+      color: var(--white);
+      transform: scale(1.04);
+    }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--slate);
+      color: var(--white);
+      font-size: .75rem; font-weight: 700;
+      padding: .3rem .9rem; border-radius: 50px;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .pricing-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+    .pricing-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: .3rem; }
+    .pricing-sub { font-size: .88rem; opacity: .75; margin-bottom: 1rem; }
+    .pricing-price { font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--orange); margin-bottom: 1.2rem; }
+    .pricing-card.featured .pricing-price { color: var(--white); }
+    .pricing-features { text-align: left; display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+    .pricing-features li { font-size: .88rem; display: flex; align-items: center; gap: .5rem; }
+    .pricing-features li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+    .pricing-card.featured .pricing-features li::before { color: rgba(255,255,255,.8); }
+
+    /* ════════════════════════════════════════════
+       CONTACT PAGE
+    ════════════════════════════════════════════ */
+    .contact-page-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+    .contact-card-big {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .contact-card-big h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .faq-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .faq-item {
+      background: var(--off-white); border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 1rem 1.2rem;
+      font-weight: 600; font-size: .95rem;
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--orange-soft); }
+    .faq-q .faq-arrow { transition: transform .3s; }
+    .faq-q.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 1.2rem 1rem;
+      font-size: .9rem; color: var(--slate-mid); line-height: 1.65;
+    }
+    .faq-a.visible { display: block; }
+
+    /* ════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════ */
+    footer {
+      background: var(--slate);
+      color: rgba(255,255,255,.8);
+      padding: 64px 0 0;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+    .footer-brand .nav-logo { color: var(--orange); margin-bottom: 1rem; font-size: 1.6rem; }
+    .footer-brand p { font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.6); max-width: 260px; }
+    .footer-col h4 { color: var(--white); font-weight: 700; font-size: .95rem; margin-bottom: 1.2rem; letter-spacing: .04em; }
+    .footer-col ul { display: flex; flex-direction: column; gap: .7rem; }
+    .footer-col ul li a, .footer-col ul li span {
+      font-size: .88rem; color: rgba(255,255,255,.6);
+      cursor: pointer; transition: color .2s;
+    }
+    .footer-col ul li a:hover, .footer-col ul li span:hover { color: var(--orange); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 1.5rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .85rem; color: rgba(255,255,255,.45);
+      flex-wrap: wrap; gap: .5rem;
+    }
+    .footer-bottom a { color: var(--orange); }
+
+    /* ════════════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════════════ */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner { flex-direction: column-reverse; gap: 2.5rem; }
+      .hero-image-col { flex: none; width: 100%; max-width: 340px; }
+      .hero-float-badge.badge-2 { right: -10px; }
+
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .about-intro { grid-template-columns: 1fr; }
+      .contact-grid, .contact-page-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .philosophy-grid { grid-template-columns: 1fr; }
+      .experience-strip { grid-template-columns: 1fr 1fr; }
+      .pte-modules { grid-template-columns: 1fr; }
+      .year-bands { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: scale(1); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 64px 0; }
+      .year-bands { grid-template-columns: 1fr; }
+      .experience-strip { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-float-badge { font-size: .78rem; padding: .5rem .85rem; }
+      .hero-float-badge.badge-1 { left: -10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo" onclick="showPage('home')">Target<span>Tutoring</span></div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" data-page="home" class="active">Home</a>
+      <a onclick="showPage('about')" data-page="about">About</a>
+      <a onclick="showPage('services')" data-page="services">Services</a>
+      <a onclick="showPage('contact')" data-page="contact" class="nav-cta">Contact Us</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a onclick="showPage('home');closeMobileNav()">Home</a>
+    <a onclick="showPage('about');closeMobileNav()">About</a>
+    <a onclick="showPage('services');closeMobileNav()">Services</a>
+    <a onclick="showPage('contact');closeMobileNav()">Contact Us</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HOME PAGE
+  ═══════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- Hero -->
+    <section id="home-hero">
+      <div class="hero-bg-shape"></div>
+      <div class="hero-bg-shape2"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <div class="hero-badge-dot"></div>
+              Enrolling Now – Perth &amp; Online
+            </div>
+            <h1 class="hero-title">Achieve Your <span class="highlight">Target</span><br/>with Expert Tutoring</h1>
+            <div class="hero-subtitle-line">PTE Academic &nbsp;·&nbsp; Mathematics &nbsp;·&nbsp; Science</div>
+            <p class="hero-desc">Personalised, results-focused tutoring for Years 5–12 students and PTE exam candidates. Build confidence, master concepts, and reach your goals.</p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary" onclick="showPage('contact')">Enroll Now &rarr;</button>
+              <a href="https://wa.me/61411200117" target="_blank" class="btn btn-outline">💬 WhatsApp Us</a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">200+</div>
+                <div class="hero-stat-label">Students Helped</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">8+</div>
+                <div class="hero-stat-label">Years Experience</div>
+              </div>
+              <div class="hero-stat-item">
+                <div class="hero-stat-num">95%</div>
+                <div class="hero-stat-label">Score Improvement</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-image-col">
+            <div class="hero-img-card">
+              <div class="hero-img-placeholder">
+                <div class="tutor-avatar">👩‍🏫</div>
+                <div class="hero-img-info">
+                  <strong>Expert Tutor</strong>
+                  <span>PTE · Maths · Science</span>
+                </div>
+              </div>
+            </div>
+            <div class="hero-float-badge badge-1">
+              <span class="badge-icon">🎯</span>
+              <div>
+                <strong style="display:block;font-size:.88rem;">PTE 79+ Scores</strong>
+                <span style="font-size:.78rem;color:var(--slate-light);">Consistently achieved</span>
+              </div>
+            </div>
+            <div class="hero-float-badge badge-2">
+              <span class="badge-icon">⭐</span>
+              <div>
+                <strong style="display:block;font-size:.88rem;">5-Star Rated</strong>
+                <span style="font-size:.78rem;color:var(--slate-light);">By parents &amp; students</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services-section">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <div class="section-label">What We Offer</div>
+          <h2 class="section-title">Tailored Tutoring for Every Goal</h2>
+          <p class="section-subtitle">Whether you're preparing for PTE Academic or building a foundation in school subjects, we have the right programme for you.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card service-card fade-in">
+            <div class="icon-bubble">🎤</div>
+            <h3>PTE Speaking</h3>
+            <p>Master oral fluency, pronunciation, and content delivery for Read Aloud, Repeat Sentence, Describe Image, and more.</p>
+            <div class="service-tag-list">
+              <span class="service-tag">Read Aloud</span>
+              <span class="service-tag">Repeat Sentence</span>
+              <span class="service-tag">Describe Image</span>
+              <span class="service-tag">Re-tell Lecture</span>
+            </div>
+          </div>
+          <div class="card service-card fade-in">
+            <div class="icon-bubble">✍️</div>
+            <h3>PTE Writing</h3>
+            <p>Develop structured, high-scoring essays and summaries. Focus on task achievement, coherence, and grammar accuracy.</p>
+            <div class="service-tag-list">
+              <span class="service-tag">Summarise Written Text</span>
+              <span class="service-tag">Essay Writing</span>
+              <span class="service-tag">Grammar &amp; Vocab</span>
+            </div>
+          </div>
+          <div class="card service-card fade-in">
+            <div class="icon-bubble">📖</div>
+            <h3>PTE Reading &amp; Listening</h3>
+            <p>Build speed, comprehension, and test-taking strategies for all Reading and Listening item types under timed conditions.</p>
+            <div class="service-tag-list">
+              <span class="service-tag">Fill in the Blanks</span>
+              <span class="service-tag">Multiple Choice</span>
+              <span class="service-tag">Highlight Answer</span>
+              <span class="service-tag">Dictation</span>
+            </div>
+          </div>
+          <div class="card service-card fade-in">
+            <div class="icon-bubble">📐</div>
+            <h3>Mathematics (Yrs 5–12)</h3>
+            <p>From basic numeracy to advanced calculus, algebra, and statistics — building true understanding beyond rote learning.</p>
+            <div class="service-tag-list">
+              <span class="service-tag">Algebra</span>
+              <span class="service-tag">Geometry</span>
+              <span class="service-tag">Calculus</span>
+              <span class="service-tag">Statistics</span>
+            </div>
+          </div>
+          <div class="card service-card fade-in">
+            <div class="icon-bubble">🔬</div>
+            <h3>Science (Yrs 5–12)</h3>
+            <p>Physics, Chemistry, and Biology made accessible through real-world examples, experiments, and curriculum-aligned content.</p>
+            <div class="service-tag-list">
+              <span class="service-tag">Physics</span>
+              <span class="service-tag">Chemistry</span>
+              <span class="service-tag">Biology</span>
+              <span class="service-tag">Earth Science</span>
+            </div>
+          </div>
+          <div class="card service-card fade-in" style="background:linear-gradient(135deg,var(--orange) 0%,var(--orange-deep) 100%);color:var(--white);border:none;">
+            <div class="icon-bubble" style="background:rgba(255,255,255,.2);">🚀</div>
+            <h3 style="color:var(--white);">Exam Preparation</h3>
+            <p style="color:rgba(255,255,255,.85);">NAPLAN, ATAR, PTE Academic — structured mock exams, timed practice, and targeted gap analysis.</p>
+            <button class="btn btn-white" onclick="showPage('contact')" style="margin-top:auto;">Enrol Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="why-grid">
+          <div class="why-img-col fade-in">
+            <h2>Why Students Choose Target Tutoring</h2>
+            <div class="why-divider"></div>
+            <div class="why-img-stat">
+              <div class="why-big-num">200+</div>
+              <div class="why-big-label">students have achieved their goals with our support</div>
+            </div>
+            <div class="why-divider"></div>
+            <div class="why-img-stat">
+              <div class="why-big-num">95%</div>
+              <div class="why-big-label">of our PTE students achieve their target band score</div>
+            </div>
+          </div>
+          <div class="why-list fade-in">
+            <div class="why-item">
+              <div class="why-item-icon">🏆</div>
+              <div class="why-item-text">
+                <h4>Highly Experienced Tutor</h4>
+                <p>Over 8 years of teaching experience across school and university-level content, with deep expertise in PTE Academic.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-icon">🎯</div>
+              <div class="why-item-text">
+                <h4>Personalised Learning Plans</h4>
+                <p>Every student receives a custom plan based on their diagnostic assessment, learning style, and target goals.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-icon">📈</div>
+              <div class="why-item-text">
+                <h4>Proven, Measurable Results</h4>
+                <p>Regular progress tracking and feedback ensure students stay on track and parents stay informed.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-icon">💻</div>
+              <div class="why-item-text">
+                <h4>Flexible Online &amp; In-Person</h4>
+                <p>Join from anywhere in Australia via Zoom, or attend in-person sessions in Perth — whatever works best for you.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-item-icon">📚</div>
+              <div class="why-item-text">
+                <h4>Quality Study Materials</h4>
+                <p>All resources, practice papers, and mock exams are included — no extra textbooks to purchase.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <div class="section-label">Student Reviews</div>
+          <h2 class="section-title">What Our Students Say</h2>
+          <p class="section-subtitle">Real results from real students across Perth and online.</p>
+        </div>
+        <div class="grid-3">
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">I was stuck at 65 in PTE for months. After just 6 weeks with Target Tutoring, I scored 79 overall. The structured approach to speaking really made the difference.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">A</div>
+              <div class="author-info"><strong>Anjali M.</strong><span>PTE Academic – Scored 79</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">My son went from a C in Year 10 Maths to an A in just one term. The tutor explains things so clearly and patiently. Absolutely worth every cent.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">S</div>
+              <div class="author-info"><strong>Sandra K.</strong><span>Parent – Year 10 Maths</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">I was preparing for my visa PTE requirement and felt overwhelmed. Target Tutoring gave me a clear roadmap and I passed with scores well above my requirements!</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">R</div>
+              <div class="author-info"><strong>Ravi P.</strong><span>PTE for Visa – Scored 65+</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Excellent Science tutoring for my daughter in Year 8. She used to dread chemistry but now she loves it. Sessions are always engaging and well-prepared.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">M</div>
+              <div class="author-info"><strong>Michael T.</strong><span>Parent – Year 8 Science</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Very organised and professional. I appreciate that every session has a clear goal and there's always homework to keep me practising. Highly recommended for PTE.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">L</div>
+              <div class="author-info"><strong>Lily C.</strong><span>PTE Academic – Online</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Target Tutoring helped me prepare for Year 12 Physics. My ATAR improved significantly and I felt genuinely confident walking into the exam. Thank you!</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">J</div>
+              <div class="author-info"><strong>Josh W.</strong><span>Year 12 Physics – ATAR Prep</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="cta-banner">
+      <div class="container">
+        <h2>Ready to Hit Your Target?</h2>
+        <p>Message us on WhatsApp right now to discuss your needs and secure your spot.</p>
+        <a href="https://wa.me/61411200117?text=Hi%2C%20I%27m%20interested%20in%20enrolling%20at%20Target%20Tutoring!" target="_blank" class="whatsapp-btn">
+          <span class="whatsapp-icon">💬</span> Message on WhatsApp to Enroll
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact Section (quick) -->
+    <section class="section" id="contact-section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <div class="section-label">Get in Touch</div>
+          <h2 class="section-title">Start Your Journey Today</h2>
+          <p class="section-subtitle">Fill out the form below or reach out directly — we'll get back to you within 24 hours.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="fade-in">
+            <div class="contact-info">
+              <h3>Contact Details</h3>
+              <div class="contact-item">
+                <div class="contact-item-icon">📞</div>
+                <div class="contact-item-text">
+                  <strong>Phone</strong>
+                  <a href="tel:+61411200117">+61 411 200 117</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">✉️</div>
+                <div class="contact-item-text">
+                  <strong>Email</strong>
+                  <a href="mailto:targettutoringperth@gmail.com">targettutoringperth@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">💬</div>
+                <div class="contact-item-text">
+                  <strong>WhatsApp</strong>
+                  <a href="https://wa.me/61411200117" target="_blank">Chat with us instantly</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">📍</div>
+                <div class="contact-item-text">
+                  <strong>Location</strong>
+                  <span>Perth, WA · Online Australia-wide</span>
+                </div>
+              </div>
+              <a href="https://wa.me/61411200117?text=Hi%2C%20I%27d%20like%20to%20enroll%20at%20Target%20Tutoring!" target="_blank" class="btn btn-primary" style="margin-top:1.5rem;">💬 WhatsApp Now</a>
+            </div>
+          </div>
+          <div class="contact-form-card fade-in">
+            <h3>Send Us a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="h-name">Your Name</label>
+                <input type="text" id="h-name" placeholder="e.g. Sarah Johnson"/>
+              </div>
+              <div class="form-group">
+                <label for="h-email">Email Address</label>
+                <input type="email" id="h-email" placeholder="your@email.com"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="h-subject">Subject</label>
+              <select id="h-subject">
+                <option value="">Select a subject…</option>
+                <option>PTE Academic Preparation</option>
+                <option>Mathematics Tutoring</option>
+                <option>Science Tutoring</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="h-message">Message</label>
+              <textarea id="h-message" placeholder="Tell us about your goals, year level, or any questions…"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitForm('home-form-success')" style="width:100%;justify-content:center;">Send Message →</button>
+            <div class="form-success" id="home-form-success">✅ Thank you! We'll be in touch within 24 hours.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <!-- end page-home -->
+
+  <!-- ═══════════════════════════════════════
+       ABOUT PAGE
+  ═══════════════════════════════════════ -->
+  <div class="page" id="page-about">
+    <div class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span> → About</div>
+        <h1>About Target Tutoring</h1>
+        <p>Passionate educator. Proven results. Personal approach.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="about-intro">
+          <div class="about-img-col fade-in">
+            <div class="about-avatar">👩‍🏫</div>
+            <h3>Your Expert Tutor</h3>
+            <span>PTE Specialist · Maths &amp; Science Educator</span>
+            <div class="about-quals">
+              <div class="about-qual-item">🎓 Bachelor of Education (Science), Curtin University</div>
+              <div class="about-qual-item">📜 Graduate Diploma in Applied Linguistics</div>
+              <div class="about-qual-item">✅ Certified PTE Academic Trainer</div>
+              <div class="about-qual-item">🏫 8+ Years Teaching Experience</div>
+              <div class="about-qual-item">🌏 Western Australia Teacher Registered</div>
+            </div>
+          </div>
+          <div class="about-text fade-in">
+            <div class="section-label">Our Story</div>
+            <h2>Helping Students Reach Their Full Potential</h2>
+            <p>Target Tutoring was founded with a single mission: to provide every student with the personalised support they need to achieve academic excellence and real-world language proficiency. Based in Perth, Western Australia, we work with students across Australia through both face-to-face and online sessions.</p>
+            <p>Our lead tutor holds a Bachelor of Education (Science) from Curtin University and a Graduate Diploma in Applied Linguistics, bringing a rare combination of scientific knowledge and language expertise that's especially powerful for PTE preparation.</p>
+            <p>Having personally navigated the PTE Academic journey as well as teaching secondary school Mathematics and Science for over eight years, our tutor understands the challenges students face — and exactly how to overcome them with targeted, encouraging, and structured instruction.</p>
+            <button class="btn btn-primary" onclick="showPage('contact')">Book a Free Consultation →</button>
+          </div>
+        </div>
+
+        <!-- Philosophy -->
+        <div style="margin-top:5rem;">
+          <div class="section-header center fade-in">
+            <div class="section-label">Our Philosophy</div>
+            <h2 class="section-title">How We Teach</h2>
+          </div>
+          <div class="philosophy-grid">
+            <div class="philosophy-card fade-in">
+              <h4>🧠 Deep Understanding First</h4>
+              <p>We don't just teach students to pass tests — we build genuine understanding so knowledge sticks long after the exam is over.</p>
+            </div>
+            <div class="philosophy-card fade-in">
+              <h4>💡 Confidence Through Clarity</h4>
+              <p>Complex topics become manageable when explained clearly and patiently. Every student deserves to feel capable and confident.</p>
+            </div>
+            <div class="philosophy-card fade-in">
+              <h4>🎯 Goal-Oriented Learning</h4>
+              <p>Every lesson is deliberately planned around your target. No time is wasted — each session moves you measurably closer to your goal.</p>
+            </div>
+            <div class="philosophy-card fade-in">
+              <h4>📊 Data-Driven Progress</h4>
+              <p>We track performance week-by-week using assessments and mock tests, so you always know exactly where you stand and what to work on next.</p>
+            </div>
+            <div class="philosophy-card fade-in">
+              <h4>❤️ Genuine Care</h4>
+              <p>We invest personally in each student's success. Your wins are our wins — and we celebrate every milestone along the way.</p>
+            </div>
+            <div class="philosophy-card fade-in">
+              <h4>🔄 Continuous Improvement</h4>
+              <p>We constantly update our materials and methods based on the latest curriculum changes and PTE scoring algorithm updates.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Strip -->
+        <div class="experience-strip fade-in">
+          <div>
+            <div class="exp-stat-num">8+</div>
+            <div class="exp-stat-label">Years of Teaching</div>
+          </div>
+          <div>
+            <div class="exp-stat-num">200+</div>
+            <div class="exp-stat-label">Students Mentored</div>
+          </div>
+          <div>
+            <div class="exp-stat-num">95%</div>
+            <div class="exp-stat-label">PTE Target Score Rate</div>
+          </div>
+          <div>
+            <div class="exp-stat-num">5★</div>
+            <div class="exp-stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- end page-about -->
+
+  <!-- ═══════════════════════════════════════
+       SERVICES PAGE
+  ═══════════════════════════════════════ -->
+  <div class="page" id="page-services">
+    <div class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span> → Services</div>
+        <h1>Our Tutoring Services</h1>
+        <p>Comprehensive PTE coaching and school subject support — all under one roof.</p>
+      </div>
+    </div>
+
+    <!-- PTE Section -->
+    <section class="section pte-section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <div class="section-label">Language Exam Preparation</div>
+          <h2 class="section-title">PTE Academic Coaching</h2>
+          <p class="section-subtitle">Our PTE programme covers all four skills — Speaking, Writing, Reading, and Listening — with targeted strategies for every item type. We focus on the techniques that move your score fastest.</p>
+        </div>
+        <div class="pte-modules">
+          <div class="pte-module fade-in">
+            <h3><span>🎤</span> Speaking Module</h3>
+            <p>Develop fluency, pronunciation, oral grammar, and confidence with all speaking tasks. Focus on pacing, clarity, and delivery strategies that maximise AI scoring.</p>
+            <ul>
+              <li>Read Aloud — fluency &amp; pronunciation</li>
+              <li>Repeat Sentence — memory techniques</li>
+              <li>Describe Image — structured templates</li>
+              <li>Re-tell Lecture — note-taking strategies</li>
+              <li>Answer Short Question — vocabulary building</li>
+            </ul>
+          </div>
+          <div class="pte-module fade-in">
+            <h3><span>✍️</span> Writing Module</h3>
+            <p>Build structured, coherent, and grammatically accurate responses. Master academic vocabulary and essay templates that consistently achieve high scores.</p>
+            <ul>
+              <li>Summarise Written Text — one-sentence mastery</li>
+              <li>Write Essay — argument structure &amp; cohesion</li>
+              <li>Grammar &amp; mechanics training</li>
+              <li>Vocabulary enrichment for academic writing</li>
+              <li>Timed practice under exam conditions</li>
+            </ul>
+          </div>
+          <div class="pte-module fade-in">
+            <h3><span>📖</span> Reading Module</h3>
+            <p>Improve reading speed, comprehension strategies, and item-type technique. Build confidence under time pressure with systematic practice.</p>
+            <ul>
+              <li>Multiple Choice (single &amp; multiple)</li>
+              <li>Re-order Paragraphs — logical sequencing</li>
+              <li>Fill in the Blanks — contextual vocabulary</li>
+              <li>Reading &amp; Writing: Fill in the Blanks</li>
+              <li>Speed reading &amp; skimming techniques</li>
+            </ul>
+          </div>
+          <div class="pte-module fade-in">
+            <h3><span>🎧</span> Listening Module</h3>
+            <p>Sharpen focus, note-taking, and auditory comprehension across all listening tasks. Practice with authentic PTE-style audio recordings.</p>
+            <ul>
+              <li>Summarise Spoken Text — note-taking systems</li>
+              <li>Multiple Choice — distractor elimination</li>
+              <li>Fill in the Blanks — orthography &amp; spelling</li>
+              <li>Highlight Correct Summary</li>
+              <li>Write From Dictation — accuracy training</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PTE Process -->
+        <div style="margin-top:3.5rem;" class="card fade-in" style="padding:2.5rem;">
+          <div class="section-label">Our PTE Process</div>
+          <div class="grid-3" style="margin-top:1.5rem;">
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:.75rem;">📋</div>
+              <h4 style="font-weight:700;margin-bottom:.5rem;">1. Diagnostic Assessment</h4>
+              <p style="font-size:.9rem;color:var(--slate-mid);">We identify your strengths and weak areas with a mock test and gap analysis.</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:.75rem;">🗺️</div>
+              <h4 style="font-weight:700;margin-bottom:.5rem;">2. Custom Study Plan</h4>
+              <p style="font-size:.9rem;color:var(--slate-mid);">A week-by-week plan is built around your exam date and target score.</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:2.5rem;margin-bottom:.75rem;">🏆</div>
+              <h4 style="font-weight:700;margin-bottom:.5rem;">3. Achieve Your Target</h4>
+              <p style="font-size:.9rem;color:var(--slate-mid);">Guided sessions, mock exams, and feedback loops until you're exam-ready.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- School Tutoring -->
+    <section class="section school-section">
+      <div class="container">
+        <div class="section-header fade-in">
+          <div class="section-label">School Subject Tutoring</div>
+          <h2 class="section-title">Mathematics &amp; Science (Years 5–12)</h2>
+          <p class="section-subtitle">Curriculum-aligned tutoring that builds genuine understanding, boosts confidence, and lifts grades — from primary school foundations through to ATAR preparation.</p>
+        </div>
+        <div class="year-bands">
+          <div class="year-band fade-in">
+            <div class="year-label">Primary School</div>
+            <h3>Years 5 – 6</h3>
+            <ul>
+              <li>Number &amp; place value</li>
+              <li>Basic algebra concepts</li>
+              <li>Fractions &amp; decimals</li>
+              <li>Measurement &amp; geometry</li>
+              <li>NAPLAN preparation</li>
+            </ul>
+          </div>
+          <div class="year-band fade-in">
+            <div class="year-label">Lower Secondary</div>
+            <h3>Years 7 – 9</h3>
+            <ul>
+              <li>Linear equations &amp; graphs</li>
+              <li>Probability &amp; statistics</li>
+              <li>Introduction to chemistry</li>
+              <li>Physics — forces &amp; energy</li>
+              <li>Biology fundamentals</li>
+            </ul>
+          </div>
+          <div class="year-band fade-in">
+            <div class="year-label">Senior Secondary</div>
+            <h3>Years 10 – 12</h3>
+            <ul>
+              <li>Trigonometry &amp; calculus</li>
+              <li>Advanced algebra &amp; functions</li>
+              <li>Chemistry — bonding &amp; reactions</li>
+              <li>Physics — waves, electricity</li>
+              <li>ATAR exam strategies</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section pricing-section">
+      <div class="container">
+        <div class="section-header center fade-in">
+          <div class="section-label">Pricing</div>
+          <h2 class="section-title">Flexible Plans to Suit Every Student</h2>
+          <p class="section-subtitle">Contact us for exact pricing — we tailor packages to your needs and budget.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="pricing-card fade-in">
+            <div class="pricing-icon">📚</div>
+            <div class="pricing-title">School Tutoring</div>
+            <div class="pricing-sub">Maths &amp; Science, Years 5–12</div>
+            <div class="pricing-price">From $55<span style="font-size:1rem;font-weight:400">/hr</span></div>
+            <ul class="pricing-features">
+              <li>One-on-one sessions</li>
+              <li>Curriculum-aligned content</li>
+              <li>Homework &amp; assignment support</li>
+              <li>Progress reports</li>
+              <li>Online or in-person</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Enquire Now</button>
+          </div>
+          <div class="pricing-card featured fade-in">
+            <div class="pricing-badge">Most Popular</div>
+            <div class="pricing-icon">🎯</div>
+            <div class="pricing-title">PTE Intensive</div>
+            <div class="pricing-sub">Full PTE Academic Programme</div>
+            <div class="pricing-price">Custom<span style="font-size:1rem;font-weight:400"> package</span></div>
+            <ul class="pricing-features">
+              <li>Diagnostic mock test included</li>
+              <li>All 4 skills covered</li>
+              <li>Practice materials provided</li>
+              <li>Weekly mock exams</li>
+              <li>Exam day strategies</li>
+            </ul>
+            <button class="btn btn-white" onclick="showPage('contact')" style="width:100%;justify-content:center;">Get a Quote</button>
+          </div>
+          <div class="pricing-card fade-in">
+            <div class="pricing-icon">⚡</div>
+            <div class="pricing-title">Crash Course</div>
+            <div class="pricing-sub">Rapid exam preparation</div>
+            <div class="pricing-price">From $75<span style="font-size:1rem;font-weight:400">/hr</span></div>
+            <ul class="pricing-features">
+              <li>2–4 week intensive</li>
+              <li>Daily or alternate sessions</li>
+              <li>Exam-targeted only</li>
+              <li>Mock exams included</li>
+              <li>Flexible scheduling</li>
+            </ul>
+            <button class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Enquire Now</button>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:.9rem;color:var(--slate-light);margin-top:1.5rem;">All prices are indicative. Group discounts and sibling rates available. Contact us to discuss your specific situation.</p>
+      </div>
+    </section>
+  </div>
+  <!-- end page-services -->
+
+  <!-- ═══════════════════════════════════════
+       CONTACT PAGE
+  ═══════════════════════════════════════ -->
+  <div class="page" id="page-contact">
+    <div class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span> → Contact</div>
+        <h1>Get in Touch</h1>
+        <p>We'd love to hear from you — reach out and we'll respond within 24 hours.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-page-grid">
+          <div class="fade-in">
+            <div class="contact-card-big">
+              <h3>📍 Contact Details</h3>
+              <div class="contact-item">
+                <div class="contact-item-icon">📞</div>
+                <div class="contact-item-text">
+                  <strong>Phone</strong>
+                  <a href="tel:+61411200117">+61 411 200 117</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">✉️</div>
+                <div class="contact-item-text">
+                  <strong>Email</strong>
+                  <a href="mailto:targettutoringperth@gmail.com">targettutoringperth@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">📍</div>
+                <div class="contact-item-text">
+                  <strong>Location</strong>
+                  <span>Perth, Western Australia<br/>+ Online across Australia</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">🕐</div>
+                <div class="contact-item-text">
+                  <strong>Hours</strong>
+                  <span>Mon–Fri: 3pm–8pm AWST<br/>Sat–Sun: 9am–6pm AWST</span>
+                </div>
+              </div>
+              <a href="https://wa.me/61411200117?text=Hi%2C%20I%27d%20like%20to%20enroll%20at%20Target%20Tutoring!" target="_blank" class="whatsapp-btn" style="margin-top:1.5rem;display:inline-flex;">
+                <span class="whatsapp-icon">💬</span> Chat on WhatsApp
+              </a>
+            </div>
+
+            <!-- FAQ -->
+            <div style="margin-top:2rem;">
+              <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1rem;">Frequently Asked Questions</h3>
+              <div class="faq-list">
+                <div class="faq-item">
+                  <div class="faq-q" onclick="toggleFaq(this)">
+                    How many sessions will I need for PTE? <span class="faq-arrow">▾</span>
+                  </div>
+                  <div class="faq-a">This depends on your current score and target. Most students achieve their goal within 6–12 sessions. We'll give you a realistic estimate after your diagnostic assessment.</div>
+                </div>
+                <div class="faq-item">
+                  <div class="faq-q" onclick="toggleFaq(this)">
+                    Do you offer online sessions? <span class="faq-arrow">▾</span>
+                  </div>
+                  <div class="faq-a">Yes! All sessions are available online via Zoom with screen sharing, collaborative documents, and interactive practice. Online sessions are just as effective as in-person.</div>
+                </div>
+                <div class="faq-item">
+                  <div class="faq-q" onclick="toggleFaq(this)">
+                    What year levels do you tutor? <span class="faq-arrow">▾</span>
+                  </div>
+                  <div class="faq-a">We tutor students from Year 5 through to Year 12 in Mathematics and Science, aligned to the Western Australian Curriculum and SCSA requirements.</div>
+                </div>
+                <div class="faq-item">
+                  <div class="faq-q" onclick="toggleFaq(this)">
+                    Are materials included? <span class="faq-arrow">▾</span>
+                  </div>
+                  <div class="faq-a">Yes, all study materials, practice questions, and mock exams are provided as part of your package. You won't need to purchase any additional textbooks.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card fade-in">
+            <h3>Send Us a Message</h3>
+            <p style="font-size:.9rem;color:var(--slate-mid);margin-bottom:1.5rem;">Fill out the form below and we'll get back to you within 24 hours — usually much sooner!</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="e.g. Sarah"/>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="e.g. Johnson"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="your@email.com"/>
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+61 4XX XXX XXX"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service Interested In</label>
+              <select>
+                <option value="">Select a service…</option>
+                <option>PTE Academic – Full Programme</option>
+                <option>PTE Academic – Speaking Only</option>
+                <option>PTE Academic – Writing Only</option>
+                <option>Mathematics – Years 5–8</option>
+                <option>Mathematics – Years 9–12</option>
+                <option>Science – Years 5–8</option>
+                <option>Science – Years 9–12</option>
+                <option>ATAR Exam Preparation</option>
+                <option>NAPLAN Preparation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Current Level / Score</label>
+              <input type="text" placeholder="e.g. Year 10, or PTE score of 55"/>
+            </div>
+            <div class="form-group">
+              <label>Target / Goal</label>
+              <input type="text" placeholder="e.g. PTE 65+, or A in Year 12 Maths"/>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us anything else about your situation — exam dates, availability, specific challenges…"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitForm('contact-form-success')" style="width:100%;justify-content:center;font-size:1.05rem;">Send My Enquiry →</button>
+            <div class="form-success" id="contact-form-success">✅ Thank you! We'll be in touch within 24 hours.</div>
+            <p style="font-size:.82rem;color:var(--slate-light);text-align:center;margin-top:1rem;">Or reach us instantly on <a href="https://wa.me/61411200117" target="_blank" style="color:var(--orange);font-weight:600;">WhatsApp</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- end page-contact -->
+
+  <!-- ═══════════════════════════════════════
+       FOOTER (global)
+  ═══════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">Target<span style="color:#fff">Tutoring</span></div>
+          <p>Expert PTE Academic preparation and school subject tutoring for students across Perth and online. Helping students hit their targets since 2016.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><span onclick="showPage('home')">Home</span></li>
+            <li><span onclick="showPage('about')">About Us</span></li>
+            <li><span onclick="showPage('services')">Our Services</span></li>
+            <li><span onclick="showPage('contact')">Contact Us</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><span onclick="showPage('services')">PTE Academic</span></li>
+            <li><span onclick="showPage('services')">Mathematics</span></li>
+            <li><span onclick="showPage('services')">Science</span></li>
+            <li><span onclick="showPage('services')">ATAR Preparation</span></li>
+            <li><span onclick="showPage('services')">NAPLAN Prep</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+61411200117">📞 +61 411 200 117</a></li>
+            <li><a href="mailto:targettutoringperth@gmail.com">✉️ targettutoringperth@gmail.com</a></li>
+            <li><a href="https://wa.me/61411200117" target="_blank">💬 WhatsApp Chat</a></li>
+            <li><span>📍 Perth, WA + Online</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Target Tutoring Perth. All rights reserved.</span>
+        <span>Built with ❤️ in Perth, WA · <a href="mailto:targettutoringperth@gmail.com">targettutoringperth@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <script>
+    // ── Page navigation ──────────────────────────────
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeFadeIns();
+    }
+
+    // ── Mobile nav ───────────────────────────────────
+    function toggleMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      const btn = document.getElementById('hamburger');
+      nav.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobile-nav').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    // ── Sticky nav shadow ────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ── Form submit (demo) ───────────────────────────
+    function submitForm(successId) {
+      const el = document.getElementById(successId);
+      if (el) {
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 5000);
+      }
+    }
+
+    // ── FAQ accordion ────────────────────────────────
+    function toggleFaq(el) {
+      const answer = el.nextElementSibling;
+      const isOpen = el.classList.contains('open');
+      document.querySelectorAll('.faq-q.open').forEach(q => {
+        q.classList.remove('open');
+        q.nextElementSibling.classList.remove('visible');
+      });
+      if (!isOpen) {
+        el.classList.add('open');
+        answer.classList.add('visible');
+      }
+    }
+
+    // ── Intersection observer for fade-ins ───────────
+    function observeFadeIns() {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 80);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in:not(.visible)').forEach(el => io.observe(el));
+    }
+
+    // Run on load
+    observeFadeIns();
+  </script>
+</body>
+</html>
